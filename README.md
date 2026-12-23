@@ -18,7 +18,7 @@
 | Feature | One Piece Chapters | Generic RSS / Webhooks | Multi-Manga Bots |
 | --- | --- | --- | --- |
 | Price | **Free (all core features)** | Free (manual setup) | Often paywalled |
-| Check speed | **Every ~2 minutes** | Usually 15–60 min | Varies |
+| Delivery speed | **<10s once detected (2m checks)** | Usually 15–60 min | Varies |
 | Ad-free Cubari button | **Included (TCB releases)** | No | Usually link-only |
 | Interactive `/setup` | **Dropdown menus + Test** | Manual JSON / webhooks | Text commands |
 | Spoiler-free Compact mode | **1-click toggle** | No | Rarely |
