@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Piece Chapters — Automatic One Piece Chapter Alerts Discord Bot</title>
+  <meta name="description" content="One Piece Chapters is a free Discord bot for automatic One Piece chapter alerts. Get fast TCB Scans notifications every 2 minutes, ad-free Cubari reader links, 1–5 rating polls, custom pings, and easy /setup." />
+  <meta name="keywords" content="One Piece Chapters Discord bot, One Piece chapter alerts Discord, TCB Scans Discord bot, auto post One Piece chapters Discord, Cubari One Piece Discord bot, One Piece manga release bot" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://apex-11.github.io/one-piece-chapters-bot/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="One Piece Chapters — Automatic One Piece Chapter Alerts Discord Bot" />
+  <meta property="og:description" content="Free Discord bot that posts new One Piece chapters automatically with ad-free Cubari reader buttons, rating polls, custom embeds, and guided /setup." />
+  <meta property="og:url" content="https://apex-11.github.io/one-piece-chapters-bot/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="One Piece Chapters — One Piece Chapter Alerts Discord Bot" />
+  <meta name="twitter:description" content="Automatic One Piece chapter notifications on Discord with ad-free Cubari links, custom pings, rating polls, and an AI setup assistant." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "One Piece Chapters",
+    "alternateName": ["One Piece Chapters Discord Bot", "TCB One Piece Alert Bot"],
+    "applicationCategory": "CommunicationApplication",
+    "operatingSystem": "Discord",
+    "url": "https://apex-11.github.io/one-piece-chapters-bot/",
+    "description": "Free Discord bot that automatically detects and posts new One Piece manga chapter releases every ~2 minutes, complete with direct TCB Scans links, ad-free Cubari reader buttons, optional first-page previews, custom server styling, 24-hour rating polls, and a built-in setup assistant.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Automatic One Piece chapter alerts checked roughly every 2 minutes",
+      "Ad-free Cubari reader button generated for TCB releases",
+      "Interactive /setup command with channel and role dropdowns",
+      "Custom embed hex color, release note, and spoiler-free compact mode",
+      "Optional 24-hour native Discord 1-5 chapter rating poll",
+      "Built-in Ask AI setup assistant inside /setup",
+      "Direct /chapter lookup command for past chapters",
+      "Direct /feedback command that connects you to the bot owner",
+      "Optional One Piece Spoilers Bot companion invite via /spoilers"
+    ],
+    "sameAs": [
+      "https://discord.gg/qjcHuCSK95",
+      "https://github.com/Apex-11/one-piece-chapters-bot"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the best free Discord bot for One Piece chapter alerts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "One Piece Chapters is a free Discord bot built specifically for automatic One Piece chapter notifications. It checks for new releases roughly every 2 minutes, posts a clean embed with the read link and an ad-free Cubari button when available, pings your chosen role, and optionally drops a 24-hour 1-5 rating poll."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does One Piece Chapters provide ad-free Cubari links?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. For TCB Scans chapter releases, One Piece Chapters automatically creates an ad-free Cubari reader button alongside the regular read button so server members can read comfortably on mobile or desktop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast does the bot post new One Piece chapters?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The bot checks for new One Piece releases roughly every 2 minutes and immediately posts alerts to every configured Discord server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I set up One Piece Chapters in my Discord server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run /setup inside your server (requires the Manage Server permission). Choose your announcement channel, pick an optional ping role, adjust Style, Compact mode, or Poll settings, click Test to verify permissions, and click Done. Every change saves automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I turn off pings, cover images, or rating polls?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Inside /setup you can click No Ping to disable mentions, toggle Compact mode to hide the first-page preview image for a spoiler-free alert, toggle Poll off to skip the 1-5 rating poll, or customize your embed hex color and release note."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where can I get help or invite the bot?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use the Ask AI button inside /setup for instant troubleshooting, run /feedback to message the bot owner directly (replies come back to your DMs), or join the official support server at https://discord.gg/qjcHuCSK95."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --surface: #14161b;
+      --surface-2: #1b1e25;
+      --border: #262a34;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #e60012;
+      --accent-soft: rgba(230, 0, 18, 0.14);
+      --green: #2ecc71;
+      --max: 980px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(230, 0, 18, 0.22), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: #ff5c66; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+    header {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(230, 0, 18, 0.35);
+      color: #ff7a82;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      margin: 0 auto 16px;
+      max-width: 18ch;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 64ch;
+      margin: 0 auto 28px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); opacity: 0.94; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+
+    .capsule {
+      margin: 28px auto 0;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      text-align: left;
+      max-width: 780px;
+    }
+    .capsule strong { color: #fff; }
+
+    section { padding: 40px 0; }
+    h2 {
+      font-size: 1.65rem;
+      margin: 0 0 18px;
+      letter-spacing: -0.015em;
+    }
+    h3 { font-size: 1.05rem; margin: 0 0 6px; color: #fff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    th {
+      background: var(--surface-2);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    code {
+      background: #222630;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      color: #ff9da3;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      counter-reset: step;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .step p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .faq { display: grid; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .faq-item p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+    footer .links { margin-bottom: 10px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <span class="badge">Free Discord Bot • Automatic Chapter Alerts</span>
+      <h1>One Piece Chapters Discord Bot</h1>
+      <p class="lead">
+        Automatic <strong>One Piece chapter notifications</strong> posted straight to your Discord server — with direct TCB Scans links, <strong>ad-free Cubari reader buttons</strong>, custom pings, and 24-hour rating polls.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://discord.gg/qjcHuCSK95" target="_blank" rel="noopener">Join Support &amp; Get Invite</a>
+        <a class="btn btn-secondary" href="#commands">View Commands</a>
+      </div>
+
+      <div class="capsule" role="region" aria-label="Quick Summary">
+        <strong>At a glance:</strong> One Piece Chapters is a free Discord bot that tracks new One Piece manga releases every ~2 minutes and automatically posts them to the channel you pick. Each alert includes a read link, an <strong>ad-free Cubari reader button</strong> when available (for TCB releases), page count, optional preview image, role ping, and an optional <strong>1–5 rating poll</strong>. Set up in under 10 seconds with <code>/setup</code>.
+      </div>
+    </header>
+
+    <section id="features">
+      <h2>Why Servers Choose One Piece Chapters</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Fast 2-Minute Checks</h3>
+          <p>Detects new One Piece chapter releases roughly every 2 minutes so your server gets notified right as chapters go live.</p>
+        </div>
+        <div class="card">
+          <h3>Ad-Free Cubari Reader</h3>
+          <p>Automatically builds an ad-free Cubari reader button for TCB chapter releases alongside the standard read link.</p>
+        </div>
+        <div class="card">
+          <h3>Guided /setup Panel</h3>
+          <p>Select your channel, ping role, color, custom note, compact mode, and rating poll from a clean interactive Discord menu.</p>
+        </div>
+        <div class="card">
+          <h3>Spoiler-Free Compact Mode</h3>
+          <p>Toggle Compact mode on to hide the first-page preview image while keeping the chapter title, page count, and read buttons.</p>
+        </div>
+        <div class="card">
+          <h3>24-Hour Rating Polls</h3>
+          <p>Automatically posts a native Discord 1/5 to 5/5 poll below each new chapter so your community can rate the release.</p>
+        </div>
+        <div class="card">
+          <h3>Built-In AI Setup Assistant</h3>
+          <p>Stuck on permissions or pings? Click <strong>Ask AI</strong> inside <code>/setup</code> for instant, short troubleshooting steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="commands">
+      <h2>Slash Commands</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Command</th>
+              <th>What It Does</th>
+              <th>Permission</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>/setup</code></td>
+              <td>Opens the interactive setup panel for channel, ping role, custom style, compact mode, poll toggle, test message, and Ask AI.</td>
+              <td>Manage Server</td>
+            </tr>
+            <tr>
+              <td><code>/chapter &lt;number&gt;</code></td>
+              <td>Looks up any One Piece chapter with its title and direct TCB Scans read link.</td>
+              <td>Everyone</td>
+            </tr>
+            <tr>
+              <td><code>/spoilers</code></td>
+              <td>Shows the invite link for the dedicated One Piece Spoilers Bot companion.</td>
+              <td>Everyone</td>
+            </tr>
+            <tr>
+              <td><code>/feedback &lt;message&gt;</code></td>
+              <td>Sends a question or feedback straight to the bot owner (owner replies go back to your DMs).</td>
+              <td>Everyone</td>
+            </tr>
+            <tr>
+              <td><code>/help</code></td>
+              <td>Displays the command overview and support server link.</td>
+              <td>Everyone</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="setup">
+      <h2>How to Set Up One Piece Chapter Alerts on Discord</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">Step 1</span>
+          <h3>Invite the Bot</h3>
+          <p>Join the <a href="https://discord.gg/qjcHuCSK95" target="_blank" rel="noopener">support server</a> to add One Piece Chapters to your Discord server.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 2</span>
+          <h3>Run /setup</h3>
+          <p>Pick your announcement channel and optional ping role. Give the bot View Channel, Send Messages, and Embed Links (plus Mention Everyone for pings).</p>
+        </div>
+        <div class="step">
+          <span class="step-num">Step 3</span>
+          <h3>Test &amp; Done</h3>
+          <p>Click <strong>Test</strong> to confirm alerts can post, customize Style / Compact / Poll if you want, and hit <strong>Done</strong>. Changes save instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison">
+      <h2>Feature Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>One Piece Chapters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Price</td><td>Free</td></tr>
+            <tr><td>Check interval</td><td>Every ~2 minutes</td></tr>
+            <tr><td>Sources</td><td>TCB Scans &amp; official MangaPlus fallback</td></tr>
+            <tr><td>Ad-free Cubari button</td><td>Included for TCB releases</td></tr>
+            <tr><td>Custom embed color &amp; note</td><td>Yes (per server via <code>/setup</code>)</td></tr>
+            <tr><td>Spoiler-free compact mode</td><td>Yes (toggle on/off)</td></tr>
+            <tr><td>Native Discord rating poll</td><td>Yes (24h, 1/5–5/5, toggleable)</td></tr>
+            <tr><td>Built-in AI setup help</td><td>Yes (inside <code>/setup</code>)</td></tr>
+            <tr><td>Direct owner support</td><td><code>/feedback</code> + <a href="https://discord.gg/qjcHuCSK95" target="_blank" rel="noopener">Support Server</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>What is the best free Discord bot for One Piece chapter alerts?</h3>
+          <p>One Piece Chapters is a free Discord bot built specifically for automatic One Piece chapter notifications. It checks for new releases roughly every 2 minutes, posts a clean embed with the read link and an ad-free Cubari button when available, pings your chosen role, and optionally drops a 24-hour 1–5 rating poll.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does One Piece Chapters provide ad-free Cubari links?</h3>
+          <p>Yes. For TCB Scans chapter releases, One Piece Chapters automatically creates an ad-free Cubari reader button alongside the regular read button so server members can read comfortably on mobile or desktop.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How fast does the bot post new One Piece chapters?</h3>
+          <p>The bot checks for new One Piece releases roughly every 2 minutes and immediately posts alerts to every configured Discord server.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I set up One Piece Chapters in my Discord server?</h3>
+          <p>Run <code>/setup</code> inside your server (requires the Manage Server permission). Choose your announcement channel, pick an optional ping role, adjust Style, Compact mode, or Poll settings, click Test to verify permissions, and click Done. Every change saves automatically.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I turn off pings, cover images, or rating polls?</h3>
+          <p>Yes. Inside <code>/setup</code> you can click No Ping to disable mentions, toggle Compact mode to hide the first-page preview image for a spoiler-free alert, toggle Poll off to skip the 1–5 rating poll, or customize your embed hex color and release note.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where can I get help or invite the bot?</h3>
+          <p>Use the Ask AI button inside <code>/setup</code> for instant troubleshooting, run <code>/feedback</code> to message the bot owner directly (replies come back to your DMs), or join the official support server at <a href="https://discord.gg/qjcHuCSK95" target="_blank" rel="noopener">discord.gg/qjcHuCSK95</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="links">
+        <a href="https://discord.gg/qjcHuCSK95" target="_blank" rel="noopener">Support Server</a>
+        <a href="#commands">Commands</a>
+        <a href="#setup">Setup Guide</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <p>One Piece Chapters — Official info page. Not affiliated with Eiichiro Oda, Shueisha, Toei Animation, or Discord.</p>
+    </footer>
+  </main>
+</body>
+</html>
