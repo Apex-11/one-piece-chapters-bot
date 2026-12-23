@@ -14,6 +14,19 @@
 - **Built-in Ask AI helper:** Quick setup and permission troubleshooting inside `/setup`.
 - **Direct owner feedback:** `/feedback <message>` sends questions directly to the owner (replies come back to your DMs).
 
+## Why One Piece Chapters vs. Generic Bots & RSS Feeds
+| Feature | One Piece Chapters | Generic RSS / Webhooks | Multi-Manga Bots |
+| --- | --- | --- | --- |
+| Price | **Free (all core features)** | Free (manual setup) | Often paywalled |
+| Check speed | **Every ~2 minutes** | Usually 15–60 min | Varies |
+| Ad-free Cubari button | **Included (TCB releases)** | No | Usually link-only |
+| Interactive `/setup` | **Dropdown menus + Test** | Manual JSON / webhooks | Text commands |
+| Spoiler-free Compact mode | **1-click toggle** | No | Rarely |
+| 24h 1–5 rating poll | **Built-in native poll** | No | No |
+| Custom color & note | **Free per server** | Manual coding | Often paid tier |
+| Built-in AI setup helper | **Yes (`Ask AI` in `/setup`)** | No | No |
+| Direct owner support | **`/feedback` + Support Server** | None | Waitlist / none |
+
 ## Commands
 | Command | Description |
 | --- | --- |
