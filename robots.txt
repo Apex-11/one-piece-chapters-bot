@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apex-11.github.io/one-piece-chapters-bot/sitemap.xml
