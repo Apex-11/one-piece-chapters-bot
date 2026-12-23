@@ -3,6 +3,7 @@
 **One Piece Chapters** is a free Discord bot that automatically posts new One Piece manga chapter releases straight to your server.
 
 > **Website:** https://apex-11.github.io/one-piece-chapters-bot/  
+> **Top.gg:** https://top.gg/bot/1536805216488259684  
 > **Support Server:** https://discord.gg/qjcHuCSK95  
 > *This repository contains only the public website and documentation. The bot source code is closed-source.*
 
